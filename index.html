@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102d32">
+  <title>MedStudy — Study Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="MedStudy home"><span class="brand-mark">+</span><span>MedStudy</span></a>
+    <div class="top-meta"><span class="live-dot"></span><span id="today"></span></div>
+  </header>
+
+  <main class="shell">
+    <section class="welcome">
+      <div>
+        <p class="eyebrow">YOUR PERSONAL STUDY SPACE</p>
+        <h1>Make time for <span>better practice.</span></h1>
+        <p class="sub">A focused workspace for learning, reviewing, and staying on track.</p>
+      </div>
+      <div class="daily-goal">
+        <span class="eyebrow">DAILY FOCUS GOAL</span>
+        <strong><span id="goalDone">0</span><small> / <span id="goalTarget">120</span> min</small></strong>
+        <div class="progress"><span id="goalBar"></span></div>
+        <button class="text-button" id="editGoal">Edit goal</button>
+      </div>
+    </section>
+
+    <section class="grid">
+      <article class="panel timer-panel">
+        <div class="panel-heading"><div><p class="eyebrow">FOCUS SESSION</p><h2>Pomodoro timer</h2></div><span class="pill" id="sessionLabel">FOCUS</span></div>
+        <div class="timer-ring" id="timerRing">
+          <div class="timer-face"><strong id="timer">25:00</strong><span id="timerHint">Ready when you are</span></div>
+        </div>
+        <div class="timer-controls">
+          <button class="primary" id="startPause">Start focus</button>
+          <button class="secondary" id="resetTimer" aria-label="Reset timer">↺</button>
+        </div>
+        <div class="mode-tabs">
+          <button class="mode active" data-mode="focus">Focus · 25m</button>
+          <button class="mode" data-mode="short">Short break · 5m</button>
+          <button class="mode" data-mode="long">Long break · 15m</button>
+        </div>
+        <div class="timer-settings"><label>Focus minutes <input id="focusLength" type="number" min="1" max="180" value="25"></label><label>Break minutes <input id="breakLength" type="number" min="1" max="60" value="5"></label><button class="text-button" id="applySettings">Apply</button></div>
+      </article>
+
+      <article class="panel tasks-panel">
+        <div class="panel-heading"><div><p class="eyebrow">STAY ON TRACK</p><h2>Study checklist</h2></div><span class="count" id="taskCount">0 tasks</span></div>
+        <form id="taskForm" class="task-form"><input id="taskInput" maxlength="100" placeholder="Add a topic or task…" autocomplete="off" required><button class="primary" aria-label="Add task">+</button></form>
+        <ul id="taskList" class="task-list"><li class="empty">Add your first study task.</li></ul>
+        <div class="task-footer"><span id="taskProgress">0 completed</span><button class="text-button" id="clearDone">Clear completed</button></div>
+      </article>
+
+      <article class="panel">
+        <div class="panel-heading"><div><p class="eyebrow">QUICK TOOLS</p><h2>Study stopwatch</h2></div><span class="tool-icon">◷</span></div>
+        <div class="stopwatch" id="stopwatch">00:00:00</div>
+        <div class="button-row"><button class="primary" id="swStart">Start</button><button class="secondary" id="swLap">Lap</button><button class="secondary" id="swReset">Reset</button></div>
+        <ol id="laps" class="laps"></ol>
+      </article>
+
+      <article class="panel">
+        <div class="panel-heading"><div><p class="eyebrow">QUICK CALCULATOR</p><h2>Conversion helper</h2></div><span class="tool-icon">⌗</span></div>
+        <label class="field-label" for="convertValue">Value</label><input class="full-input" id="convertValue" type="number" placeholder="Enter a number">
+        <div class="conversion-row"><label>From<select id="fromUnit"><option value="kg">kg</option><option value="lb">lb</option><option value="cm">cm</option><option value="in">in</option><option value="c">°C</option><option value="f">°F</option></select></label><span>→</span><label>To<select id="toUnit"></select></label></div>
+        <div class="result" id="convertResult">Enter a value to convert</div>
+        <p class="fine-print">General unit conversions only. Verify values before clinical use.</p>
+      </article>
+
+      <article class="panel notes-panel">
+        <div class="panel-heading"><div><p class="eyebrow">THINK IT THROUGH</p><h2>Quick notes</h2></div><span class="saved" id="saveStatus">Saved locally</span></div>
+        <textarea id="notes" placeholder="Key takeaways, questions to revisit, or pearls from today…"></textarea>
+        <p class="fine-print">Notes stay in this browser on this device.</p>
+      </article>
+
+      <article class="panel links-panel">
+        <div class="panel-heading"><div><p class="eyebrow">YOUR TOOLKIT</p><h2>Useful resources</h2></div><span class="tool-icon">↗</span></div>
+        <a href="https://www.ncbi.nlm.nih.gov/pmc/" target="_blank" rel="noopener">PubMed Central <span>↗</span></a>
+        <a href="https://www.cochranelibrary.com/" target="_blank" rel="noopener">Cochrane Library <span>↗</span></a>
+        <a href="https://www.guidelines.co.uk/" target="_blank" rel="noopener">Guidelines <span>↗</span></a>
+        <a href="https://litfl.com/" target="_blank" rel="noopener">LITFL <span>↗</span></a>
+        <p class="fine-print">External resources open in a new tab. Always consult current local protocols.</p>
+      </article>
+    </section>
+    <footer>Built for curious clinicians. <span>Study tool only · Not for clinical decision-making.</span></footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
